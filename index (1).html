@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruta Clara | Renueva tu cédula de identidad</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#1b2430;--mut:#4b5868;--navy:#0a2a5c;--blue:#0f5fb8;--red:#c8302a;--line:#c9d2dd;--soft:#e6eef8;--ok:#1d6b3a;--okbg:#e5f3ea;--warn:#fff4d6;--onnavy:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161f;--card:#18212d;--ink:#eef2f7;--mut:#b4c0cf;--navy:#0b1a33;--blue:#7db4f5;--red:#ff8a80;--line:#364457;--soft:#1d2b40;--ok:#7fd49a;--okbg:#17301f;--warn:#33290c}}
+:root[data-theme="dark"]{--bg:#10161f;--card:#18212d;--ink:#eef2f7;--mut:#b4c0cf;--navy:#0b1a33;--blue:#7db4f5;--red:#ff8a80;--line:#364457;--soft:#1d2b40;--ok:#7fd49a;--okbg:#17301f;--warn:#33290c}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.15rem/1.65 "Segoe UI",Tahoma,Arial,sans-serif}
+a{color:var(--blue)}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+.top{background:var(--navy);color:var(--onnavy);font-size:.85rem;padding:8px 0}
+.top .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.tools button{background:transparent;color:var(--onnavy);border:1px solid #fff8;border-radius:4px;padding:3px 10px;margin-left:6px;cursor:pointer;font-size:.85rem}
+header.main{background:var(--card);border-bottom:1px solid var(--line)}
+header.main .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo b{font-size:1.7rem;letter-spacing:-.5px;color:var(--navy)}.logo small{display:block;color:var(--mut);font-size:.85rem;line-height:1.2}
+:root[data-theme="dark"] .logo b{color:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo b{color:#fff}}
+.tel{border:2px solid var(--red);padding:6px 14px;border-radius:4px;text-decoration:none;color:var(--ink);font-weight:700;line-height:1.3}.tel small{display:block;font-weight:400;color:var(--mut);font-size:.8rem}
+nav{background:var(--navy)}nav .wrap{display:flex;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:13px 18px;font-weight:600;border-bottom:4px solid transparent}nav a:hover{border-color:var(--red);background:#ffffff14}
+.hero{background:var(--soft);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding-top:38px;padding-bottom:38px}
+h1{font-size:clamp(2rem,5vw,2.9rem);line-height:1.12;margin:0 0 14px;color:var(--navy)}
+:root[data-theme="dark"] h1,:root[data-theme="dark"] h2{color:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) h1,:root:not([data-theme="light"]) h2{color:#fff}}
+.btn{display:inline-block;padding:14px 24px;border-radius:4px;font-weight:700;text-decoration:none;font-size:1.1rem;border:2px solid var(--navy);margin:6px 8px 0 0;cursor:pointer;font-family:inherit}
+.b1{background:var(--navy);color:#fff}.b2{background:transparent;color:var(--navy)}
+:root[data-theme="dark"] .b2{color:#fff;border-color:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .b2{color:#fff;border-color:#fff}}
+section{padding:40px 0}h2{font-size:1.8rem;margin:0 0 8px;color:var(--navy)}.lead{color:var(--mut);margin:0 0 20px;max-width:720px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px}
+.check label{display:flex;gap:14px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.check input,.step input{width:26px;height:26px;flex:none;margin-top:3px;accent-color:var(--navy)}
+.res{margin-top:16px;padding:16px;border-radius:4px;background:var(--warn);font-weight:600}.res.ok{background:var(--okbg);color:var(--ok)}
+.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:6px 0 22px}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+ol.route{list-style:none;margin:0;padding:0}
+.step{position:relative;padding:0 0 22px 70px}
+.step:before{content:"";position:absolute;left:23px;top:48px;bottom:0;width:4px;background:var(--line)}.step:last-child:before{display:none}
+.step .n{position:absolute;left:0;top:0;width:50px;height:50px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:1.4rem;display:grid;place-items:center;border:3px solid var(--bg)}
+.step.done .n{background:var(--ok)}.step.done .n:after{content:"✓";font-size:1.5rem}.step.done .n span{display:none}
+.step h3{margin:2px 0 4px;font-size:1.25rem}.step p{margin:4px 0;color:var(--mut)}
+.step .card{padding:16px 20px}.step label{display:flex;gap:10px;align-items:center;margin-top:10px;font-weight:600;cursor:pointer}
+.path{background:var(--soft);padding:2px 8px;border-radius:3px;font-weight:700;color:var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid3 h3{margin:0 0 6px;font-size:1.1rem;color:var(--navy)}
+:root[data-theme="dark"] .grid3 h3{color:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .grid3 h3{color:#fff}}
+.big{font-size:2.2rem;font-weight:800;line-height:1.1;margin:4px 0}
+.alert{border:2px solid var(--red);border-radius:6px;padding:18px 22px;background:var(--card)}.alert b{color:var(--red)}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;margin-bottom:10px}
+summary{padding:16px 20px;font-weight:700;cursor:pointer;font-size:1.1rem}details p{padding:0 20px 16px;margin:0;color:var(--mut)}
+footer{background:var(--navy);color:#fff;padding:30px 0;font-size:.95rem}footer a{color:#fff}
+.hl{text-align:center}
+@media(max-width:760px){.hero .wrap,.grid3{grid-template-columns:1fr}.hero svg{max-width:300px;margin:auto;display:block}.step{padding-left:62px}}
+</style></head>
+<body>
+<div class="top"><div class="wrap"><span>Guía de apoyo ciudadano · No es el sitio oficial del Registro Civil</span>
+<span class="tools">Tamaño de letra: <button onclick="fs(-1)" aria-label="Letra más pequeña">A−</button><button onclick="fs(1)" aria-label="Letra más grande">A+</button><button onclick="th()">Alto contraste</button></span></div></div>
+<header class="main"><div class="wrap">
+<a class="logo" href="#inicio"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="6" fill="#0a2a5c"/><path d="M12 34 C12 22 24 28 24 18 S34 12 34 12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="12" cy="34" r="4" fill="#fff"/><circle cx="34" cy="12" r="5" fill="#c8302a"/></svg><span><b>Ruta Clara</b><small>Renovación de cédula de identidad</small></span></a>
+<a class="tel" href="tel:6003702000">¿Necesitas hablar con alguien?<small>Registro Civil: 600 370 2000</small></a></div></header>
+<nav aria-label="Principal"><div class="wrap"><a href="#inicio">Inicio</a><a href="#puedo">¿Puedo renovar?</a><a href="#ruta">Paso a paso</a><a href="#retiro">Costo y retiro</a><a href="#ayuda">Ayuda</a></div></nav>
+
+<div class="hero" id="inicio"><div class="wrap"><div>
+<h1>Renueva tu cédula de identidad sin perderte en el camino</h1>
+<p class="lead">Una guía en 6 pasos para renovar tu cédula vencida por internet. Te decimos qué botón apretar en cada pantalla del sitio del Registro Civil.</p>
+<a class="btn b1" href="#puedo">Empezar</a><a class="btn b2" href="#ayuda">Prefiero ir a una oficina</a></div>
+<svg viewBox="0 0 320 210" role="img" aria-label="Ilustración de una cédula de identidad vencida"><rect x="10" y="20" width="300" height="180" rx="14" fill="#fff" stroke="#0a2a5c" stroke-width="3"/><rect x="10" y="20" width="300" height="38" rx="14" fill="#0a2a5c"/><rect x="10" y="44" width="300" height="14" fill="#0a2a5c"/><rect x="28" y="32" width="90" height="8" fill="#fff"/><rect x="28" y="72" width="82" height="100" rx="6" fill="#dbe6f4"/><circle cx="69" cy="105" r="18" fill="#9db4d3"/><path d="M38 170c4-26 56-26 62 0z" fill="#9db4d3"/><rect x="130" y="76" width="150" height="9" rx="4" fill="#c9d2dd"/><rect x="130" y="98" width="110" height="9" rx="4" fill="#c9d2dd"/><rect x="130" y="120" width="130" height="9" rx="4" fill="#c9d2dd"/><rect x="130" y="142" width="90" height="9" rx="4" fill="#c9d2dd"/><g transform="rotate(-14 230 150)"><rect x="170" y="128" width="120" height="40" rx="4" fill="none" stroke="#c8302a" stroke-width="4"/><text x="230" y="156" text-anchor="middle" font-family="Arial" font-weight="800" font-size="22" fill="#c8302a">VENCIDA</text></g></svg></div></div>
+
+<section id="puedo"><div class="wrap"><h2>1. ¿Puedo renovar por internet?</h2>
+<p class="lead">Marca lo que sea verdad en tu caso.</p>
+<div class="card check" id="req">
+<label><input type="checkbox"><span>Mi cédula está <b>vencida</b> y fue emitida hace 8 años o menos.</span></label>
+<label><input type="checkbox"><span>Tengo <b>nacionalidad chilena</b> y soy mayor de 16 años.</span></label>
+<label><input type="checkbox"><span>Tengo mi <b>ClaveÚnica</b> activa.</span></label>
+<label><input type="checkbox"><span>No tengo otra solicitud de cédula <b>en curso</b>.</span></label>
+<label><input type="checkbox"><span>Tengo una <b>tarjeta de débito o crédito</b> para pagar.</span></label>
+<div class="res" id="res" role="status">Marca las casillas que correspondan.</div></div>
+<div class="card" style="margin-top:16px"><h3 style="margin:0 0 6px">¿No tienes ClaveÚnica?</h3><p style="margin:0">Puedes pedir tu código de activación por videoconferencia o en cualquier oficina del Registro Civil, y luego activarla en <a href="https://claveunica.gob.cl" target="_blank" rel="noopener">claveunica.gob.cl</a>.</p></div></div></section>
+
+<section id="ruta" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap"><h2>2. Tu ruta, paso a paso</h2>
+<p class="lead">Ve marcando cada paso cuando lo termines. Puedes parar y volver cuando quieras.</p>
+<div id="ptxt" style="font-weight:700">Llevas 0 de 6 pasos</div><div class="bar"><i id="pbar"></i></div>
+<ol class="route">
+<li class="step"><div class="n"><span>1</span></div><div class="card"><h3>Ten a mano tus datos</h3><p>Tu RUT, tu ClaveÚnica y tu tarjeta de débito o crédito.</p><label><input type="checkbox">Listo, ya los tengo</label></div></li>
+<li class="step"><div class="n"><span>2</span></div><div class="card"><h3>Entra al sitio del Registro Civil</h3><p>Escribe <b>registrocivil.cl</b> en el navegador. Luego apreta <span class="path">Servicios en Línea</span> y después <span class="path">Solicitud de Renovación de Cédulas Vencidas</span>.</p><a class="btn b1" href="https://www.registrocivil.cl" target="_blank" rel="noopener">Abrir registrocivil.cl ↗</a><label><input type="checkbox">Ya estoy ahí</label></div></li>
+<li class="step"><div class="n"><span>3</span></div><div class="card"><h3>Acepta los términos</h3><p>Apreta <span class="path">Solicite aquí</span>, lee los términos y condiciones, acéptalos y apreta <span class="path">Enviar</span>.</p><label><input type="checkbox">Hecho</label></div></li>
+<li class="step"><div class="n"><span>4</span></div><div class="card"><h3>Ingresa con tu ClaveÚnica</h3><p>Escribe tu RUT y tu ClaveÚnica, y apreta <span class="path">Continuar</span>. Hazlo solo en el sitio oficial.</p><label><input type="checkbox">Hecho</label></div></li>
+<li class="step"><div class="n"><span>5</span></div><div class="card"><h3>Elige dónde retirar tu cédula y paga</h3><p>Selecciona tu región y la oficina que te queda más cómoda. Luego apreta <span class="path">Pagar</span> y paga con tarjeta de débito o crédito. Guarda el comprobante.</p><label><input type="checkbox">Hecho</label></div></li>
+<li class="step"><div class="n"><span>6</span></div><div class="card"><h3>Retira tu cédula</h3><p>Ve a la oficina que elegiste. Verificarán que eres tú con tu huella digital y te entregarán la cédula nueva.</p><label><input type="checkbox">Ya la retiré</label></div></li>
+</ol></div></section>
+
+<section id="retiro"><div class="wrap"><h2>Costo y retiro</h2><p class="lead">Datos informados por ChileAtiende. Confirma el valor al momento de pagar.</p>
+<div class="grid3">
+<div class="card"><h3>Cuánto cuesta</h3><div class="big">$3.820</div><p style="margin:0">Se paga en línea con tarjeta de débito o crédito.</p></div>
+<div class="card"><h3>Dónde se retira</h3><p style="margin:0">En la oficina que tú elegiste al pagar. Lleva tu comprobante.</p></div>
+<div class="card"><h3>Si otra persona la retira</h3><p style="margin:0">Debe llevar tu comprobante, su cédula vigente y un poder notarial o dado ante un oficial civil.</p></div></div></div></section>
+
+<section><div class="wrap"><div class="alert"><b>Cuidado con las estafas.</b> Ruta Clara nunca te pide tu RUT, ClaveÚnica, contraseñas ni datos bancarios. Escribe tú mismo <b>registrocivil.cl</b> en el navegador y no entres desde mensajes o enlaces que te envíen.</div></div></section>
+
+<section id="ayuda" style="background:var(--card);border-top:1px solid var(--line)"><div class="wrap"><h2>Ayuda y dudas</h2><p class="lead">Toca una pregunta para ver la respuesta.</p>
+<details><summary>No puedo renovar por internet. ¿Qué hago?</summary><p>Ve a una oficina del Registro Civil y consulta cómo renovar tu cédula en persona. Antes de ir, llama al 600 370 2000 para saber si necesitas hora agendada.</p></details>
+<details><summary>La página me muestra un error</summary><p>Anota el mensaje, revisa tu conexión y vuelve a intentar. No repitas el pago varias veces. Si sigue igual, llama al 600 370 2000.</p></details>
+<details><summary>Se me olvidó mi ClaveÚnica</summary><p>En el sitio de ClaveÚnica puedes recuperarla. Si no puedes, pide ayuda en una oficina del Registro Civil.</p></details>
+<details><summary>¿Cómo sé que el trámite quedó listo?</summary><p>Al pagar, el sistema te entrega un comprobante. Guárdalo o sácale una foto: lo necesitas para retirar tu cédula.</p></details>
+<details><summary>¿Puede ayudarme un familiar?</summary><p>Sí, pero lo mejor es que tú mismo ingreses tu ClaveÚnica. No se la des a nadie ni la dejes escrita.</p></details>
+</div></section>
+
+<footer><div class="wrap"><p><b>Ruta Clara</b> · Guía de orientación, sin relación con el Registro Civil. No realiza el trámite ni pide datos personales.</p>
+<p>Fuentes: <a href="https://www.registrocivil.cl" target="_blank" rel="noopener">Registro Civil</a> · <a href="https://www.chileatiende.gob.cl/fichas/3430" target="_blank" rel="noopener">ChileAtiende</a> · Teléfono 600 370 2000. Las condiciones pueden cambiar: confirma siempre en el sitio oficial.</p></div></footer>
+
+<script>
+var z=100;function fs(d){z=Math.max(90,Math.min(150,z+d*10));document.documentElement.style.fontSize=z+"%"}
+function th(){var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);r.setAttribute("data-theme",d?"light":"dark")}
+var rq=[].slice.call(document.querySelectorAll("#req input")),rs=document.getElementById("res");
+rq.forEach(function(c){c.onchange=function(){var n=rq.filter(function(x){return x.checked}).length;
+if(n===rq.length){rs.className="res ok";rs.textContent="Cumples lo necesario. Puedes seguir con el paso a paso."}
+else if(n===0){rs.className="res";rs.textContent="Marca las casillas que correspondan."}
+else{rs.className="res";rs.textContent="Te faltan "+(rq.length-n)+" punto(s). Si falta la ClaveÚnica, mira cómo pedirla aquí abajo. Si no cumples otro requisito, lo más seguro es ir a una oficina del Registro Civil."}}});
+var st=[].slice.call(document.querySelectorAll(".step input"));
+st.forEach(function(c){c.onchange=function(){c.closest(".step").classList.toggle("done",c.checked);var n=st.filter(function(x){return x.checked}).length;
+document.getElementById("ptxt").textContent="Llevas "+n+" de "+st.length+" pasos";document.getElementById("pbar").style.width=(n/st.length*100)+"%"}});
+</script></body></html>
